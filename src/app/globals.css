@@ -124,6 +124,7 @@ body {
   color: var(--ink);
 }
 
+@layer base {
 h1,
 h2,
 h3,
@@ -137,6 +138,7 @@ h4 {
 p {
   text-wrap: pretty;
 }
+}
 
 /* Focus ring: always visible, ink/dark blue, never removed. */
 :focus-visible {
@@ -149,6 +151,8 @@ p {
   outline-color: var(--ink);
 }
 
+/* Component classes live in a layer so Tailwind utilities can override them. */
+@layer components {
 /* ---------------------------------------------------------- typography */
 .t-h1 {
   font-family: var(--font-serif);
@@ -335,6 +339,7 @@ p {
   color: var(--sea-deeper);
   text-decoration-thickness: 2px;
 }
+}
 
 /* Skip link */
 .skip-link {
@@ -400,4 +405,10 @@ p {
   .shake-once {
     animation: none;
   }
+}
+
+/* Anchored sections land with breathing room above the heading. */
+section[id],
+footer[id] {
+  scroll-margin-top: 16px;
 }

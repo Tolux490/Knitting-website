@@ -1,0 +1,27 @@
+/*
+ * Headline lines rise and fade in once, staggered. Pure CSS (no JS needed,
+ * so there is never a flash of invisible text if scripts fail), compositor
+ * properties only (opacity + transform), so no layout shift.
+ */
+.line {
+  display: block;
+  animation: rise 760ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.38em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+}

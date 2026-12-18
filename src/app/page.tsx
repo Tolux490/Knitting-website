@@ -14,6 +14,7 @@ import { Reviews } from "@/components/site/Reviews";
 import { FAQ } from "@/components/site/FAQ";
 import { Footer } from "@/components/site/Footer";
 import { StickyMobileCta } from "@/components/site/StickyMobileCta";
+import { StructuredData } from "@/components/seo/StructuredData";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 /*
@@ -49,6 +50,7 @@ export default function HomePage() {
       <ThreadLine />
       <Header />
       <main id="tresc" tabIndex={-1} className="relative outline-none">
+        <StructuredData />
         <Hero />
         <TrustStrip />
         <Suspense fallback={<ProductGridSkeleton />}>

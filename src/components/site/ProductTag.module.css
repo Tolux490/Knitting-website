@@ -1,0 +1,143 @@
+/*
+ * Paper tag shape language, shared by ProductTag and ProductGridSkeleton.
+ * --cut     size of the cut top corners (fixed px, never scales with the tag)
+ * --hole-y  centre of the punched hole, from the top edge
+ * --hole-r  radius of the punched hole
+ */
+.tag {
+  --cut: 26px;
+  --hole-y: 30px;
+  --hole-r: 7px;
+  position: relative;
+  isolation: isolate;
+  transform-origin: 50% 50%;
+  will-change: auto;
+}
+
+/* Kraft paper. clip-path + mask work without JS, so SSR never flashes a rectangle.
+   The mask punches a real hole: whatever is behind the tag shows through it. */
+.paper,
+.shadowShape,
+.silhouette {
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  -webkit-mask: radial-gradient(
+    circle var(--hole-r) at 50% var(--hole-y),
+    transparent calc(var(--hole-r) - 0.5px),
+    black var(--hole-r)
+  );
+  mask: radial-gradient(
+    circle var(--hole-r) at 50% var(--hole-y),
+    transparent calc(var(--hole-r) - 0.5px),
+    black var(--hole-r)
+  );
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--kraft);
+}
+
+/* Soft warm shadow under the tag, tinted bark, never black.
+   Moved with transform only (compositor), so tilt stays cheap. */
+.shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(10px);
+  transform: translate3d(0, 9px, 0);
+}
+.shadowShape {
+  position: absolute;
+  inset: 10px 6px -2px 6px;
+  background: color-mix(in srgb, var(--bark-deep) 30%, transparent);
+}
+.contact {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(1.5px);
+  transform: translate3d(0, 1.5px, 0);
+}
+.contact > .shadowShape {
+  inset: 0;
+  background: color-mix(in srgb, var(--bark-deep) 22%, transparent);
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Thread loop: the back strand sits behind the paper, the front strand above. */
+.threadBack,
+.threadFront {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--hole-y) - 100px);
+  width: 64px;
+  height: 110px;
+  margin-left: -32px;
+  pointer-events: none;
+  overflow: visible;
+}
+.threadBack {
+  z-index: 0;
+}
+.threadFront {
+  z-index: 4;
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Filter row: one line on mobile, scrolls sideways inside itself only. */
+.filterRow {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.filterRow::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------ skeleton */
+.silhouette {
+  position: absolute;
+  inset: 0;
+  background: var(--paper-deep);
+}
+.stitch {
+  animation: stitch-creep 9s linear infinite;
+}
+@keyframes stitch-creep {
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stitch {
+    animation: none;
+  }
+}
+
+/* Controls on the dark lightbox backdrop: paper focus ring, not sea-deep. */
+.onInk:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}

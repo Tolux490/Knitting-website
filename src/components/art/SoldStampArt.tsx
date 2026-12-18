@@ -25,7 +25,7 @@ export function SoldStampArt({ size = 150, className = "" }: { size?: number; cl
         {/* Tiny ink texture so it reads as a rubber stamp, not a vector badge */}
         <filter id="stamp-ink" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n" />
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="mask" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.85 1.32" result="mask" />
           <feComposite in="SourceGraphic" in2="mask" operator="in" />
         </filter>
       </defs>

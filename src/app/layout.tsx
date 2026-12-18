@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Brygada_1918, Hanken_Grotesk, Kalam } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { socialMetadata } from "@/lib/seo";
 import "./globals.css";
 
 /*
@@ -38,13 +39,25 @@ const kalam = Kalam({
   variable: "--font-kalam",
 });
 
+const defaultTitle = `${siteConfig.shopName} · czapki i szaliki robione ręcznie`;
+
+/*
+ * Site-wide metadata. Icons come from file conventions (app/icon.svg,
+ * app/apple-icon.tsx). OG image: the real photo once it exists at
+ * public/assets/photos/og-image.jpg, otherwise the generated /og placeholder.
+ * Pages that set their own title/openGraph use socialMetadata() from lib/seo.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.shopName} · czapki i szaliki robione ręcznie`,
+    default: defaultTitle,
     template: `%s · ${siteConfig.shopName}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.shopName,
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false },
+  ...socialMetadata({ title: defaultTitle, path: "/" }),
 };
 
 export const viewport: Viewport = {

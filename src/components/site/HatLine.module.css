@@ -1,0 +1,51 @@
+/*
+ * Hat draw-in. Pure CSS so it starts on first paint, even before React
+ * hydrates. Paths use pathLength="1", so a dash of 1 is the whole line.
+ * Timeline: 0.2s wait · 2.3s body (loose end → ribbing → dome)
+ *           · 0.5s pompom · one tiny pompom bounce · "hat:drawn" (JS).
+ */
+.draw {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: draw 2300ms var(--ease-in-out) 200ms forwards;
+}
+.pompom {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: draw 520ms var(--ease-out) 2480ms forwards;
+}
+.bounce {
+  transform-box: view-box;
+  transform-origin: 100px 40px; /* bottom of the pompom, where it sits on the dome */
+  animation: bounce 560ms var(--ease-out) 3020ms 1 both;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bounce {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-3.5px) scale(1.03, 1.05);
+  }
+  65% {
+    transform: translateY(0.6px) scale(1.04, 0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  .pompom,
+  .bounce {
+    animation: none;
+    stroke-dashoffset: 0;
+    stroke-dasharray: none;
+  }
+}

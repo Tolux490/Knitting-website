@@ -1,0 +1,14 @@
+/* Before it is sewn the line is clipped away; JS reveals it one stitch at a time. */
+.line {
+  display: block;
+  width: 100%;
+}
+.root[data-sew="waiting"] .line {
+  clip-path: inset(0 100% 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-sew] .line {
+    clip-path: none !important;
+  }
+}

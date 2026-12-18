@@ -1,0 +1,70 @@
+/*
+ * Full-screen paper panel that grows out of the "Menu" button like ink
+ * spreading on paper (clip-path circle from the button), and folds back into it.
+ * --mx / --my = button centre, set from JS when opening.
+ */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: circle(0px at var(--mx, calc(100% - 48px)) var(--my, 36px));
+  visibility: hidden;
+  transition:
+    clip-path 520ms var(--ease-in-out),
+    visibility 0s linear 520ms;
+}
+.panel[data-open="true"] {
+  clip-path: circle(150% at var(--mx, calc(100% - 48px)) var(--my, 36px));
+  visibility: visible;
+  transition:
+    clip-path 640ms var(--ease-in-out),
+    visibility 0s linear 0s;
+}
+
+/* links settle in one after another, only while opening */
+.item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+.panel[data-open="true"] .item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 520ms var(--ease-out);
+  transition-delay: calc(180ms + var(--i, 0) * 55ms);
+}
+
+/* menu icon: the middle pen stroke nudges on hover */
+.burger path {
+  transition: transform var(--dur-med) var(--ease-out);
+  transform-origin: center;
+}
+.menuButton:hover .burger path:nth-child(2) {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open="true"] {
+    clip-path: none;
+    transition: none;
+  }
+  .item,
+  .panel[data-open="true"] .item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .burger path {
+    transition: none;
+  }
+}
