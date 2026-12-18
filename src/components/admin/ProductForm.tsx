@@ -423,7 +423,7 @@ export function ProductForm({ initial }: { initial?: ProductFormInitial }) {
           type="text"
           autoComplete="off"
           maxLength={LIMITS.name}
-          placeholder="np. Czapka z pomponem, jarzębina"
+          placeholder="np. Czapka z moheru, wrzos"
           value={values.name}
           onChange={(e) => set("name", e.target.value)}
           className={inputClass}
@@ -595,7 +595,7 @@ export function ProductForm({ initial }: { initial?: ProductFormInitial }) {
                     {...a11y("altText", `${uid}-alt-hint`)}
                     type="text"
                     maxLength={LIMITS.alt}
-                    placeholder="np. Morska czapka z dużym pomponem na drewnianym stole"
+                    placeholder="np. Biała czapka z zielonym paskiem na kamiennym parapecie"
                     value={values.altText}
                     onChange={(e) => set("altText", e.target.value)}
                     className={inputClass}

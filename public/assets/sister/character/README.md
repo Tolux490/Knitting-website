@@ -2,7 +2,7 @@
 
 Drop the 7 poses here later (transparent PNG or SVG, ~44px display size, max 2 colours):
 
-1. siedzi-na-pomponie
+1. siedzi-na-czubku-czapki
 2. lapie-nitke
 3. zjezdza-1
 4. zjezdza-2

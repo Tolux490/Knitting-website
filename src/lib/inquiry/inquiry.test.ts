@@ -12,7 +12,7 @@ const base = {
   type: "czapka" as const,
   colour: "morski",
   size: "56 cm",
-  message: "Na zimę, z pomponem",
+  message: "Na zimę, z wywinięciem",
   name: "Ania",
   contact: "ania@example.com",
   website: "",
@@ -68,7 +68,7 @@ describe("validation", () => {
     const body = inquiryBody({ ...base, contact: { kind: "phone", value: "600100200" } });
     expect(body).toContain("Telefon: 600100200");
     expect(body).toContain("Kolor: morski");
-    expect(body).toContain("Na zimę, z pomponem");
+    expect(body).toContain("Na zimę, z wywinięciem");
   });
 });
 

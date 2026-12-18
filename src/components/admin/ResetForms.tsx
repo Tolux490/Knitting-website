@@ -99,7 +99,7 @@ export function NewPasswordForm() {
           Nowe hasło
         </label>
         <p id="password-hint" className="mb-2 text-[1.125rem] text-ink-soft">
-          Przynajmniej {MIN_PASSWORD_LENGTH} znaków. Najłatwiej: kilka słów razem, np. „czapka-z-pomponem-zima”.
+          Przynajmniej {MIN_PASSWORD_LENGTH} znaków. Najłatwiej: kilka słów razem, np. „czapka-z-moheru-zima”.
         </p>
         <PasswordInput
           id="password"

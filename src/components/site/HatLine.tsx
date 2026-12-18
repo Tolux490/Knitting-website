@@ -7,7 +7,8 @@ import styles from "./HatLine.module.css";
 /*
  * ===================================================================
  * TEMPORARY HAT — drawn in code, NOT sister's artwork.
- * One continuous line: loose end at the brim → ribbing → dome → pompom.
+ * One continuous line: loose end at the brim → ribbing → dome → gathered crown.
+ * No pompom: mum's hats are plain beanies with a deep folded cuff.
  * When sister's continuous-line hat exists at public/assets/sister/hat-line.svg,
  * the asset script puts its paths in assets.sister.hatLineData and this
  * component draws HER paths with the same animation; her `looseEnd`
@@ -16,13 +17,15 @@ import styles from "./HatLine.module.css";
  *
  * Contract (see src/app/page.tsx):
  *  - the element marking the loose end has [data-thread-start]
- *  - when the drawing (and the pompom bounce) is finished it sets
+ *  - when the drawing is finished it sets
  *    <html data-hat-drawn="true"> and dispatches window event "hat:drawn"
  *  - reduced motion: shown finished, event dispatched immediately
  */
 
+const VIEW_X = 0;
+const VIEW_Y = 22;
 const VIEW_W = 200;
-const VIEW_H = 180;
+const VIEW_H = 158;
 /** Loose end of the coded hat (start of the line), in viewBox units. */
 const CODED_LOOSE_END = { x: 12, y: 176 };
 
@@ -56,37 +59,17 @@ function ribbingPath() {
   return d;
 }
 
-/** Fluffy pompom: a line looping round and round a small circle (pen scribble). */
-const POM = { cx: 100.5, cy: 22, R: 13.2, loop: 4.6, loops: 11, turns: 1.12 };
-function pompomPoints() {
-  const pts: string[] = [];
-  const steps = 170;
-  for (let i = 0; i <= steps; i++) {
-    const t = Math.PI / 2 + (i / steps) * Math.PI * 2 * POM.turns; // start at the bottom
-    const wob = 1 + 0.06 * Math.sin(t * 3.3); // not a perfect circle
-    const loop = POM.loop * (1 + 0.22 * Math.sin(t * 2.1 + 0.7)); // uneven tufts
-    const x = POM.cx + POM.R * wob * Math.cos(t) + loop * Math.cos(t * POM.loops);
-    const y = POM.cy + POM.R * wob * Math.sin(t) + loop * Math.sin(t * POM.loops);
-    pts.push(`${r(x)} ${r(y)}`);
-  }
-  return pts;
-}
-const POM_PTS = pompomPoints();
-const POM_START = POM_PTS[0];
-
 const HAT_BODY =
   // loose end, rising to the cuff's bottom-left corner
   `M${CODED_LOOSE_END.x} ${CODED_LOOSE_END.y} C16 171.4 20.8 165 23 156 ` +
-  // cuff: bottom edge, right side, top edge, back down the left side
+  // deep folded cuff: bottom edge, right side, top edge, back down the left side
   "C70 160.8 130 160.6 177 155.4 C178.6 143 178.4 130.6 176.6 118.6 C128.4 122.8 72.4 123 23.6 118.8 " +
   "C22.2 129 22.4 140.4 23.6 150.6 C24.2 155 31.4 155.4 32 151.2 " +
   ribbingPath() +
-  // dome: right side up, over the crown, down the left side to the cuff
-  "C171.4 84.6 144.6 43.6 100.4 42.6 C56.4 43.4 29.2 83.6 32.6 119.4 " +
-  // a fold of stitches curving back up to the crown, where the pompom sits
-  `C38 118.6 42.6 118.4 46.4 118.2 C52.4 94.6 69.6 61 94.2 46.4 C96 44.4 96.4 40.6 ${POM_START}`;
-
-const POMPOM = `M${POM_PTS.join(" L")}`;
+  // soft, slightly slouchy dome: right side up to a gently gathered crown, down the left side
+  "C172.6 80.4 147.4 37.8 105.6 31.4 C102.4 30.6 98.6 30.6 95.8 31.4 C54.6 38.4 29 82.4 32.6 119.4 " +
+  // one line of stitches curving back up to the crown, where it is gathered
+  "C38 118.6 42.6 118.4 46.4 118.2 C52 93.6 70.4 56.6 95.4 37.6 C97.6 35.8 99.6 33.6 100.6 31.2";
 
 export function HatLine({ className = "" }: { className?: string }) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -104,11 +87,11 @@ export function HatLine({ className = "" }: { className?: string }) {
       finish();
       return;
     }
-    // Wait for every CSS animation in the drawing (draw, pompom, bounce) to finish.
+    // Wait for the CSS draw-in animation to finish.
     // Animations that already ended before hydration resolve at once.
     const svg = svgRef.current;
     const anims = svg && "getAnimations" in svg ? svg.getAnimations({ subtree: true }) : [];
-    const fallback = window.setTimeout(finish, 4200);
+    const fallback = window.setTimeout(finish, 3200);
     if (anims.length > 0) {
       Promise.all(anims.map((a) => a.finished))
         .then(finish)
@@ -157,7 +140,7 @@ export function HatLine({ className = "" }: { className?: string }) {
     <span className={`relative block ${className}`}>
       <svg
         ref={svgRef}
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        viewBox={`${VIEW_X} ${VIEW_Y} ${VIEW_W} ${VIEW_H}`}
         className="block h-auto w-full overflow-visible"
         fill="none"
         stroke="var(--sea-deep)"
@@ -168,14 +151,14 @@ export function HatLine({ className = "" }: { className?: string }) {
         data-placeholder="sister-hat-line"
       >
         <path d={HAT_BODY} pathLength={1} className={styles.draw} />
-        <g className={styles.bounce}>
-          <path d={POMPOM} pathLength={1} className={styles.pompom} />
-        </g>
       </svg>
       <span
         data-thread-start=""
         className="absolute size-0"
-        style={{ left: `${(CODED_LOOSE_END.x / VIEW_W) * 100}%`, top: `${(CODED_LOOSE_END.y / VIEW_H) * 100}%` }}
+        style={{
+          left: `${((CODED_LOOSE_END.x - VIEW_X) / VIEW_W) * 100}%`,
+          top: `${((CODED_LOOSE_END.y - VIEW_Y) / VIEW_H) * 100}%`,
+        }}
       />
     </span>
   );

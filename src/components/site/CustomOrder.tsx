@@ -69,7 +69,7 @@ function OrderSteps() {
     "Napisz, czego szukasz.",
     "Wybierz kolor i rozmiar.",
     <>
-      Potwierdzę cenę i termin, około <span className="tabular">[X]</span> tygodni. <Przyklad />
+      Powiem, z jakiej włóczki ją zrobię, i potwierdzę cenę oraz termin, około <span className="tabular">[X]</span> tygodni. <Przyklad />
     </>,
     "Gotową rzecz wystawię dla Ciebie na Vinted.",
   ];

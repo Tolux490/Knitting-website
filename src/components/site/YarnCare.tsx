@@ -20,11 +20,11 @@ export function YarnCare() {
             <div className="mt-8 grid gap-8 sm:grid-cols-2 md:mt-12 lg:grid-cols-3 lg:gap-x-8">
               <CareBlock title="Skład">
                 <p>
-                  Skład włóczki podaję przy każdej rzeczy:{" "}
-                  <span className="text-bark-deep">[do uzupełnienia]</span>.
+                  Robię z różnych włóczek, zależnie od tego, co akurat mam. Dlatego skład podaję przy każdej rzeczy
+                  osobno.
                 </p>
                 <p className="mt-2 text-ink-soft">
-                  np. 50% wełna merino, 50% akryl <Przyklad />
+                  np. 47% moher, 31% wełna merino, 22% poliamid <Przyklad />
                 </p>
               </CareBlock>
 

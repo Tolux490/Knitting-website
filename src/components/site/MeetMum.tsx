@@ -42,7 +42,7 @@ export function MeetMum() {
           <div className="md:col-span-6 md:row-start-2 md:self-start">
             <div className="t-lead text-measure md:mt-5">
               <ReadMore
-                intro="Robię na drutach od lat. Każdą czapkę zaczynam od wyboru włóczki, a kończę na pomponie, który przyszywam ręcznie."
+                intro="Robię na drutach od lat. Do każdej czapki dobieram włóczkę z tego, co akurat mam, więc każda wychodzi trochę inna."
                 rest="Nie robię serii. Robię jedną rzecz, a potem następną. Dlatego każda rzecz na tej stronie jest tylko jedna."
                 badge={<Przyklad />}
               />

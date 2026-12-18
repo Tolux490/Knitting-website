@@ -104,7 +104,7 @@ export const productInputSchema = z
       .pipe(
         z
           .string()
-          .min(1, { error: "Wpisz nazwę, np. Czapka z pomponem." })
+          .min(1, { error: "Wpisz nazwę, np. Czapka z moheru." })
           .min(2, { error: "Nazwa jest za krótka." })
           .max(LIMITS.name, { error: `Nazwa jest za długa (najwyżej ${LIMITS.name} znaków).` }),
       ),

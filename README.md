@@ -151,7 +151,7 @@ final size: a dashed hand-drawn frame with a Polish label like
 
 The folder READMEs (`public/assets/*/README.md`) explain the formats.
 **hat-line.svg** must be stroke paths traced as one continuous line from brim to
-pompom, so it can draw itself. Add `<circle id="loose-end" cx="…" cy="…" r="1"/>`
+crown, so it can draw itself. Add `<circle id="loose-end" cx="…" cy="…" r="1"/>`
 to mark where the page thread leaves the hat.
 
 **Handwriting font:** small notes use **Kalam** as a stand-in. The brief asked for

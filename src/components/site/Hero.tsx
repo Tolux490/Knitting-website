@@ -39,7 +39,7 @@ export function Hero() {
           </h1>
 
           <p className="t-lead text-measure mt-4 lg:mt-6">
-            Każdą rzecz robię sama, od pierwszego oczka do pompona, przy jednym stole. Robię jedną sztukę naraz, więc żadne
+            Każdą rzecz robię sama, od pierwszego do ostatniego oczka, przy jednym stole. Robię jedną sztukę naraz, więc żadne
             dwie nie są identyczne.
           </p>
 

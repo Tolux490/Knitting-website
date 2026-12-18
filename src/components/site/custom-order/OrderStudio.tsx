@@ -209,7 +209,8 @@ export function OrderStudio({ steps, canSend }: { steps: ReactNode; canSend: boo
           )}
         </p>
         <p className="mt-2 max-w-[40rem] text-[0.9375rem] text-ink-soft">
-          Kolory przykład. Prawdziwa paleta to włóczki, które mam na półce. <Przyklad />
+          Kolory przykład. Robię z różnych włóczek, zależnie od tego, co akurat mam, więc napisz, a powiem, jakie kolory mam teraz.{" "}
+          <Przyklad />
         </p>
       </div>
 
@@ -327,7 +328,7 @@ export function OrderStudio({ steps, canSend }: { steps: ReactNode; canSend: boo
                     rows={4}
                     aria-invalid={errors.message ? true : undefined}
                     aria-describedby={errors.message ? ids.messageError : undefined}
-                    placeholder="Np. czapka dla córki na zimę, z dużym pomponem"
+                    placeholder="Np. czapka dla córki na zimę, z szerokim wywinięciem"
                     className={`${inputClass} resize-y py-3 ${errors.message ? "border-bark" : "border-ink/55"}`}
                   />
                   {errors.message ? <FieldError id={ids.messageError}>{errors.message}</FieldError> : null}

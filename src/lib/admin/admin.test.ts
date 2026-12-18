@@ -14,7 +14,7 @@ import { __resetRateLimits, canTryLogin, recordFailedLogin } from "./rate-limit"
 
 const UUID = "3f2b8c1e-4d5a-4b6c-8d7e-9f0a1b2c3d4e";
 const base: ProductInput = {
-  name: "Czapka z pomponem",
+  name: "Czapka z moheru",
   price: "149",
   type: "hat",
   vintedUrl: "https://www.vinted.pl/items/123456-czapka",
@@ -185,8 +185,8 @@ describe("safe next redirect", () => {
 describe("passwords", () => {
   it("requires 12+ chars and matching repeat", () => {
     expect(newPasswordSchema.safeParse({ password: "short", repeat: "short" }).success).toBe(false);
-    expect(newPasswordSchema.safeParse({ password: "czapka-z-pomponem", repeat: "czapka-z-pomponen" }).success).toBe(false);
-    expect(newPasswordSchema.safeParse({ password: "czapka-z-pomponem", repeat: "czapka-z-pomponem" }).success).toBe(true);
+    expect(newPasswordSchema.safeParse({ password: "czapka-z-moheru", repeat: "czapka-z-moheruu" }).success).toBe(false);
+    expect(newPasswordSchema.safeParse({ password: "czapka-z-moheru", repeat: "czapka-z-moheru" }).success).toBe(true);
   });
 });
 
