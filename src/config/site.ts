@@ -39,7 +39,7 @@ export const siteConfig = {
 
   contact: {
     /** Full https URL to mum's Vinted profile, e.g. https://www.vinted.pl/member/123-nazwa */
-    vintedProfileUrl: null as string | null,
+    vintedProfileUrl: "https://www.vinted.pl/member/309208195-asklos" as string | null,
     /** Instagram handle without @, e.g. "nazwa.sklepu" */
     instagramHandle: null as string | null,
     /** Contact e-mail. No phone number anywhere, by design. */
