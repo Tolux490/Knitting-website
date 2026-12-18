@@ -39,8 +39,8 @@ export function Hero() {
           </h1>
 
           <p className="t-lead text-measure mt-4 lg:mt-6">
-            Każda rzecz powstaje w całości w rękach mamy, przy jednym stole. Robimy jedną sztukę naraz, więc żadne dwie
-            nie są identyczne.
+            Każdą rzecz robię sama, od pierwszego oczka do pompona, przy jednym stole. Robię jedną sztukę naraz, więc żadne
+            dwie nie są identyczne.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
@@ -76,10 +76,10 @@ function HeroPhotoFrame() {
       <div className="border border-kraft-deep bg-kraft p-2.5 shadow-warm-md sm:p-3.5">
         <PlaceholderImage
           src={assets.photos.heroHands}
-          alt="Ręce mamy przy drutach, w świetle z okna"
+          alt="Ręce przy drutach, w świetle z okna"
           ratio="4 / 5"
           shot="F1"
-          label="ręce mamy przy drutach, światło z okna"
+          label="ręce przy drutach, światło z okna"
           tone="mist"
           priority
           sizes="(min-width: 1024px) 460px, 92vw"

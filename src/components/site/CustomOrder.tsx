@@ -2,12 +2,13 @@ import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { Przyklad } from "@/components/ui/Przyklad";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { assets } from "@/lib/assets";
+import { isInquiryConfigured } from "@/lib/inquiry/send";
 import { OrderStudio } from "./custom-order/OrderStudio";
 
 /**
  * "Na zamówienie". Kraft band: F4 yarn-shelf photo left (desktop ≥1024, sticky;
  * tablet: landscape under the intro; phone: none),
- * heading, yarn-ball swatches, four steps and an honest message composer.
+ * heading, yarn-ball swatches, four steps and the inquiry form (sends an e-mail to mum).
  */
 export function CustomOrder() {
   return (
@@ -21,16 +22,16 @@ export function CustomOrder() {
                 <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rotate-[1.4deg] bg-paper-deep shadow-warm-sm" />
                 <PlaceholderImage
                   src={assets.photos.yarnColours}
-                  alt="Włóczki mamy ułożone na półce, w różnych kolorach"
+                  alt="Moje włóczki ułożone na półce, w różnych kolorach"
                   ratio="4 / 5"
                   shot="F4"
-                  label="włóczki mamy na półce"
+                  label="włóczki na półce"
                   tone="paper"
                   sizes="(min-width: 1024px) 440px, 40vw"
                   className="relative -rotate-[0.6deg] shadow-warm-md"
                 />
               </div>
-              <p className="t-hand mt-6 max-w-[26ch]">z tych włóczek mama zrobi Twoją rzecz</p>
+              <p className="t-hand mt-6 max-w-[26ch]">z tych włóczek zrobię Twoją rzecz</p>
             </div>
           </div>
 
@@ -39,23 +40,23 @@ export function CustomOrder() {
               Twój kolor, Twój rozmiar
             </SectionHeading>
             <p className="t-lead mt-4 text-measure">
-              Nie ma tu tego, czego szukasz? Napisz. Mama zrobi czapkę albo szalik w wybranym kolorze, specjalnie dla
+              Nie ma tu tego, czego szukasz? Napisz. Zrobię czapkę albo szalik w wybranym kolorze, specjalnie dla
               Ciebie.
             </p>
 
             {/* tablet: the shelf photo sits under the intro, smaller and landscape */}
             <PlaceholderImage
               src={assets.photos.yarnColours}
-              alt="Włóczki mamy ułożone na półce, w różnych kolorach"
+              alt="Moje włóczki ułożone na półce, w różnych kolorach"
               ratio="3 / 2"
               shot="F4"
-              label="włóczki mamy na półce"
+              label="włóczki na półce"
               tone="paper"
               sizes="70vw"
               className="mt-8 hidden max-w-[34rem] -rotate-[0.6deg] shadow-warm-md md:block lg:hidden"
             />
 
-            <OrderStudio steps={<OrderSteps />} />
+            <OrderStudio steps={<OrderSteps />} canSend={isInquiryConfigured()} />
           </div>
         </div>
       </div>
@@ -68,9 +69,9 @@ function OrderSteps() {
     "Napisz, czego szukasz.",
     "Wybierz kolor i rozmiar.",
     <>
-      Mama potwierdzi cenę i termin, około <span className="tabular">[X]</span> tygodni. <Przyklad />
+      Potwierdzę cenę i termin, około <span className="tabular">[X]</span> tygodni. <Przyklad />
     </>,
-    "Gotową rzecz wystawi dla Ciebie na Vinted.",
+    "Gotową rzecz wystawię dla Ciebie na Vinted.",
   ];
   return (
     <div className="mt-10 md:mt-12">

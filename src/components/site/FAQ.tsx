@@ -57,7 +57,7 @@ const items: FaqItem[] = [
           Kupujących. Jeśli coś jest nie tak, napisz do mnie w wiadomości na Vinted.
         </p>
         <p className="mt-2">
-          <Todo>[szczegóły do potwierdzenia z mamą]</Todo>
+          <Todo>[szczegóły do potwierdzenia]</Todo>
         </p>
       </>
     ),
@@ -66,7 +66,7 @@ const items: FaqItem[] = [
     q: "Czy zapakujecie na prezent?",
     a: (
       <p>
-        <Todo>[do potwierdzenia z mamą]</Todo>
+        <Todo>[do potwierdzenia]</Todo>
       </p>
     ),
   },
@@ -83,8 +83,8 @@ export function FAQ() {
             </SectionHeading>
             <p className="mt-4 max-w-[28ch] text-ink-soft">
               Nie ma tu Twojego pytania?{" "}
-              <a href="#kontakt" className="text-link">
-                Napisz do nas
+              <a href="#napisz-do-mnie" className="text-link">
+                Napisz do mnie
               </a>
               .
             </p>

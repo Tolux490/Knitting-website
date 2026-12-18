@@ -149,7 +149,7 @@ function EmptyState() {
     <div className="mt-10 flex flex-col items-center gap-4 py-10 text-center">
       <YarnBallArt size={72} color="var(--mist)" outline="var(--bark)" strand="var(--sea)" />
       <p className="t-hand">Na razie pusto.</p>
-      <p className="max-w-[34ch] text-ink-soft">Mama właśnie dzierga kolejne rzeczy.</p>
+      <p className="max-w-[34ch] text-ink-soft">Właśnie dziergam kolejne rzeczy.</p>
     </div>
   );
 }

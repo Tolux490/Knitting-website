@@ -49,6 +49,23 @@ Copy `.env.example` to `.env.local`:
 | `NEXT_PUBLIC_SITE_URL` | your domain, e.g. `https://example.pl` | canonical URLs, sitemap, OG, password-reset links |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API | |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API (anon / publishable key) | public by design; RLS protects the data |
+| `RESEND_API_KEY` | resend.com → API Keys ("Sending access" only) | **server-only**; for the custom-order form |
+| `INQUIRY_TO_EMAIL` | mum's mailbox | **server-only**; where order inquiries arrive |
+| `INQUIRY_FROM_EMAIL` | a sender on a domain verified in Resend, e.g. `Strona <zamowienia@twoja-domena.pl>` | **server-only** |
+
+### The custom-order form ("Napisz w sprawie zamówienia")
+
+The visitor picks type / colour / size, writes a message and leaves an **e-mail or a phone number**.
+A server action (`src/app/_actions/inquiry.ts`) validates everything again with Zod, drops
+honeypot submissions, throttles per IP (best effort, in memory), and sends **one plain-text
+e-mail** to `INQUIRY_TO_EMAIL` through Resend's API, with Reply-To set to the visitor's e-mail
+(so mum just presses "Odpowiedz"). Nothing is stored in a database. The subject is built only
+from fixed values (type list, swatch names), so visitor text can never reach a mail header.
+
+Setup: create a Resend account, verify your domain (DNS records), create an API key with
+sending access, add the three variables in Vercel, redeploy. Until all three exist the form
+validates and then says that sending is not switched on yet; it never pretends to send.
+Update the `[…]` placeholders about Resend in `/polityka-prywatnosci` (region, DPA).
 
 There is **no service role key**. The app never needs one, so it can never leak.
 `.env*` files are git-ignored (except `.env.example`).
@@ -99,6 +116,8 @@ It is never a float. Mum can type `149`, `149,50` or `149.50`.
   accepts JPEG/PNG/WebP up to 5 MB, and its policies allow writes only for admins
   under `products/`.
 - No raw HTML anywhere. Product text is rendered as text, and JSON-LD is escaped.
+- Order form: server-side Zod validation (strict object, length caps, control characters
+  stripped), honeypot, per-IP throttle, plain-text e-mail only, Resend key server-only.
 - Login: Supabase Auth rate limits, a best-effort server throttle, and generic error
   messages (no account enumeration on login or password reset).
 
@@ -106,7 +125,7 @@ It is never a float. Mum can type `149`, `149,50` or `149.50`.
 
 Everything that is not final yet renders as an **intentional placeholder** in its
 final size: a dashed hand-drawn frame with a Polish label like
-*"miejsce na zdjęcie: ręce mamy przy drutach"* or *"rysunek siostry: logo"*.
+*"miejsce na zdjęcie: ręce przy drutach"* or *"rysunek siostry: logo"*.
 
 **To replace one, drop the file at the right path and rebuild.** `npm run dev` and
 `npm run build` rescan `public/assets` automatically. No code changes are needed.
@@ -120,7 +139,7 @@ final size: a dashed hand-drawn frame with a Polish label like
 | `public/assets/sister/icons/{hat,scarf,yarn,parcel}.svg` | icons | line icons in code |
 | `public/assets/sister/character/` | v1.1 sliding character | nothing (not built in v1) |
 | `public/assets/photos/hero-hands.jpg` | **F1** hero | photo placeholder |
-| `public/assets/photos/mum-at-table.jpg` | **F2** Poznaj mamę | photo placeholder |
+| `public/assets/photos/mum-at-table.jpg` | **F2** O mnie | photo placeholder |
 | (admin upload) | **F3** product photos | photo placeholder |
 | `public/assets/photos/yarn-colours.jpg` | **F4** Na zamówienie | photo placeholder |
 | `public/assets/photos/yarn-closeup.jpg` | **F5** Włóczka i pielęgnacja | photo placeholder |
@@ -146,6 +165,7 @@ Everything lives in **`src/config/site.ts`**, which is the one file to edit:
 
 - [ ] Shop name (`shopName`, then `shopNameConfirmed: true`)
 - [ ] Vinted profile URL, Instagram handle, e-mail (`contact`)
+- [ ] Mailbox for order inquiries (`INQUIRY_TO_EMAIL`, see section 2)
 - [ ] Hours per hat (`hoursPerHat`)
 - [ ] Colours she can really make (`swatches`, set `example: false`)
 - [ ] Real Vinted reviews, word for word (`reviews`; the section appears at 3+)
@@ -159,7 +179,8 @@ Everything lives in **`src/config/site.ts`**, which is the one file to edit:
 ## 6. Deploying to Vercel
 
 1. Push the repo to GitHub, then **Import Project** in Vercel (framework: Next.js).
-2. Add the three env vars for Production (and Preview if you want).
+2. Add the env vars for Production (and Preview if you want): the three Supabase/site ones,
+   plus the three Resend ones for the order form.
 3. Deploy. Then set the Supabase Site URL / redirect URL to the production domain.
 4. Check: `/robots.txt` allows indexing only when Supabase is configured; `/admin`
    redirects to the login page; adding a product in `/admin` shows it on `/`

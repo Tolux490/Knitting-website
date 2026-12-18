@@ -39,8 +39,9 @@ export default function PrivacyPolicyPage() {
       title={title}
       intro={
         <p>
-          Ta strona pokazuje czapki i szaliki, które mama robi ręcznie. Nie jest sklepem internetowym: nie zakładamy
-          kont klientom, nie zbieramy danych przez formularze, nie używamy analityki ani reklam. Poniżej opisujemy, jakie
+          Ta strona pokazuje czapki i szaliki, które robię ręcznie. Nie jest sklepem internetowym: nie zakładam
+          kont klientom, nie używam analityki ani reklam. Jedyny formularz służy do napisania do mnie w sprawie
+          zamówienia. Poniżej opisuję, jakie
           dane mogą się pojawić i co się z nimi dzieje.
         </p>
       }
@@ -77,10 +78,9 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection id="jakie-dane" number="2." title="Jakie dane zbiera ta strona">
         <p>
-          <strong className="font-semibold">Formularze: żadnych.</strong> Na stronie nie ma formularza, który wysyłałby
-          lub zapisywał Twoje dane. Część „Napisz w sprawie zamówienia” tylko układa treść wiadomości w Twojej
-          przeglądarce i otwiera Twoją pocztę albo Instagram. Wiadomość wysyłasz sam lub sama, ze swojego konta. Strona
-          jej nie wysyła i nie zapisuje.
+          <strong className="font-semibold">Formularz „Napisz w sprawie zamówienia”.</strong> Gdy go wyślesz, Twoja
+          wiadomość, e-mail lub numer telefonu, imię (jeśli je podasz) oraz wybrany rodzaj, kolor i rozmiar trafiają
+          e-mailem prosto do mnie. Strona nie zapisuje ich w żadnej bazie. Więcej w punkcie 6.
         </p>
         <p>
           <strong className="font-semibold">Logi serwera.</strong> Strona działa na serwerach firmy Vercel (hosting).
@@ -107,15 +107,15 @@ export default function PrivacyPolicyPage() {
           Analytics, pikseli reklamowych ani wtyczek serwisów społecznościowych.
         </p>
         <p>
-          Jedyne cookies, jakich używa strona, to niezbędne cookies logowania do prywatnego panelu, w którym mama i syn
-          dodają produkty. Klienci nie mają kont i nie logują się. Takie cookies są potrzebne do działania strony, więc
-          nie wymagają zgody i dlatego nie wyświetlamy banera cookies.
+          Jedyne cookies, jakich używa strona, to niezbędne cookies logowania do prywatnego panelu, w którym
+          dodaję produkty. Klienci nie mają kont i nie logują się. Takie cookies są potrzebne do działania strony, więc
+          nie wymagają zgody i dlatego nie wyświetlam banera cookies.
         </p>
       </LegalSection>
 
       <LegalSection id="czcionki" number="4." title="Czcionki">
         <p>
-          Czcionki wczytujemy z naszego własnego serwera, a nie z Google Fonts. Twoja przeglądarka nie łączy się przy
+          Czcionki są wczytywane z serwera tej strony, a nie z Google Fonts. Twoja przeglądarka nie łączy się przy
           tym z Google.
         </p>
       </LegalSection>
@@ -124,29 +124,34 @@ export default function PrivacyPolicyPage() {
         <p>
           Kupno i płatność odbywają się w serwisie Vinted. Przycisk „Kup na Vinted” przenosi Cię na stronę Vinted. Od
           tej chwili Twoje dane (konto, adres dostawy, płatność) przetwarza Vinted według własnej polityki prywatności.
-          Do wysłania paczki używamy tylko tych danych, które Vinted przekazuje sprzedającemu.
+          Do wysłania paczki używam tylko tych danych, które Vinted przekazuje sprzedającemu.
         </p>
       </LegalSection>
 
-      <LegalSection id="wiadomosci" number="6." title="Gdy do nas piszesz">
+      <LegalSection id="wiadomosci" number="6." title="Gdy do mnie piszesz">
         <p>
-          Jeśli napiszesz e-mailem albo na Instagramie, na przykład w sprawie czapki w Twoim kolorze, użyjemy Twoich
-          danych (imienia, adresu e-mail lub nazwy profilu i treści wiadomości) tylko po to, żeby odpowiedzieć i ustalić
-          zamówienie. Nie wysyłamy newslettera ani reklam.
+          Jeśli napiszesz przez formularz na stronie, e-mailem albo na Instagramie, na przykład w sprawie czapki w
+          Twoim kolorze, użyję Twoich danych (imienia, adresu e-mail lub numeru telefonu albo nazwy profilu i treści
+          wiadomości) tylko po to, żeby odpowiedzieć i ustalić zamówienie. Podanie e-maila lub telefonu jest
+          dobrowolne, ale bez niego nie będę mogła odpisać. Nie wysyłam newslettera ani reklam.
         </p>
         <p>
           Podstawa: działania na Twoją prośbę przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz odpowiedź na
-          wiadomość (art. 6 ust. 1 lit. f RODO). Wiadomości przechowujemy{" "}
+          wiadomość (art. 6 ust. 1 lit. f RODO). Wiadomości przechowuję{" "}
           <Fill>[okres do potwierdzenia, np. do końca zamówienia i czasu na ewentualną reklamację]</Fill>, potem je
-          usuwamy. Wiadomości na Instagramie przetwarza także Meta, według własnych zasad.
+          usuwam. Wiadomości na Instagramie przetwarza także Meta, według własnych zasad.
         </p>
       </LegalSection>
 
-      <LegalSection id="odbiorcy" number="7." title="Komu przekazujemy dane">
-        <p>Nie sprzedajemy ani nie udostępniamy danych w celach reklamowych. Dane mogą trafić tylko do firm, bez których strona i kontakt nie działają:</p>
+      <LegalSection id="odbiorcy" number="7." title="Komu przekazuję dane">
+        <p>Nie sprzedaję ani nie udostępniam danych w celach reklamowych. Dane mogą trafić tylko do firm, bez których strona i kontakt nie działają:</p>
         <LegalList>
           <li>Vercel (hosting strony),</li>
           <li>Supabase (baza produktów i zdjęcia),</li>
+          <li>
+            Resend (dostarcza wiadomości z formularza na moją skrzynkę e-mail;{" "}
+            <Fill>[do potwierdzenia: region przetwarzania i umowa powierzenia danych (DPA) Resend]</Fill>),
+          </li>
           <li>
             dostawca poczty e-mail: <Fill>[do uzupełnienia]</Fill>,
           </li>
@@ -158,12 +163,12 @@ export default function PrivacyPolicyPage() {
       <LegalSection id="prawa" number="8." title="Twoje prawa">
         <p>Zgodnie z RODO masz prawo:</p>
         <LegalList>
-          <li>wiedzieć, jakie dane o Tobie mamy, i dostać ich kopię,</li>
+          <li>wiedzieć, jakie dane o Tobie mam, i dostać ich kopię,</li>
           <li>poprawić dane, które są nieprawdziwe,</li>
           <li>poprosić o usunięcie danych,</li>
           <li>poprosić o ograniczenie przetwarzania,</li>
           <li>sprzeciwić się przetwarzaniu opartemu na prawnie uzasadnionym interesie,</li>
-          <li>przenieść dane, jeśli przetwarzamy je na podstawie umowy,</li>
+          <li>przenieść dane, jeśli przetwarzam je na podstawie umowy,</li>
           <li>
             złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa,{" "}
             <a className="text-link" href="https://uodo.gov.pl" rel="noopener noreferrer" target="_blank">
@@ -173,7 +178,7 @@ export default function PrivacyPolicyPage() {
           </li>
         </LegalList>
         <p>
-          Żeby skorzystać z tych praw albo poprosić o usunięcie danych, napisz na: <ContactEmail />. Odpowiemy bez
+          Żeby skorzystać z tych praw albo poprosić o usunięcie danych, napisz na: <ContactEmail />. Odpowiem bez
           zbędnej zwłoki, najpóźniej w ciągu miesiąca.
         </p>
       </LegalSection>
@@ -184,7 +189,7 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection id="zmiany" number="10." title="Zmiany tej polityki">
         <p>
-          Jeśli coś się zmieni, na przykład dojdzie nowe narzędzie, zaktualizujemy ten tekst i datę na górze strony.
+          Jeśli coś się zmieni, na przykład dojdzie nowe narzędzie, zaktualizuję ten tekst i datę na górze strony.
         </p>
       </LegalSection>
     </LegalPage>

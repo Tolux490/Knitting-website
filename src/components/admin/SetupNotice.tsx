@@ -9,14 +9,14 @@ import { AdminHeading, KraftCard } from "./ui";
 export function SetupNotice() {
   return (
     <section aria-labelledby="setup-title" className="space-y-6">
-      <AdminHeading id="setup-title" kicker="panel mamy">
+      <AdminHeading id="setup-title" kicker="mój panel">
         Panel jeszcze nie jest podłączony
       </AdminHeading>
       <KraftCard className="space-y-4 text-[1.125rem] leading-relaxed">
         <div className="flex items-center gap-4">
           <YarnBallArt size={56} className="shrink-0" />
           <p>
-            Tutaj mama będzie dodawać swoje czapki i szaliki. Zanim to zadziała, Antoni musi raz połączyć stronę z bazą
+            Tutaj dodasz swoje czapki i szaliki. Zanim to zadziała, Antoni musi raz połączyć stronę z bazą
             danych.
           </p>
         </div>

@@ -17,7 +17,7 @@ export default function LoginPage({ searchParams }: { searchParams: SearchParams
       <div className="mb-8 flex flex-col items-center text-center">
         <LogoMark />
         <h1 id="login-title" className="mt-4 font-serif text-[2.25rem] leading-tight font-semibold">
-          Panel mamy
+          Mój panel
         </h1>
       </div>
       <Suspense fallback={<AdminLoading />}>

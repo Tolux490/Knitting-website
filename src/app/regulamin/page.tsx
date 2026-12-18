@@ -39,7 +39,7 @@ export default function TermsPage() {
       title={title}
       intro={
         <p>
-          Ta strona pokazuje czapki i szaliki robione ręcznie przez mamę. Nie jest sklepem: niczego tu nie kupujesz i
+          Ta strona pokazuje czapki i szaliki, które robię ręcznie. Nie jest sklepem: niczego tu nie kupujesz i
           za nic tu nie płacisz. Każdą rzecz kupuje się na Vinted. Poniżej zasady, krótko.
         </p>
       }
@@ -81,7 +81,7 @@ export default function TermsPage() {
           </li>
           <li>
             Kolor na zdjęciu może się trochę różnić od prawdziwego, zależnie od światła i ekranu. Jeśli kolor jest dla
-            Ciebie ważny, napisz przed zakupem, a mama opisze go dokładniej.
+            Ciebie ważny, napisz przed zakupem, a opiszę go dokładniej.
           </li>
         </LegalList>
       </LegalSection>
@@ -89,9 +89,9 @@ export default function TermsPage() {
       <LegalSection id="zamowienia-na-kolor" number="4." title="Zamówienia na kolor i rozmiar">
         <p>Jeśli chcesz rzecz w innym kolorze lub rozmiarze:</p>
         <LegalList ordered>
-          <li>Napisz, czego szukasz (e-mailem albo na Instagramie).</li>
-          <li>Mama odpowie, czy da się to zrobić, i potwierdzi cenę oraz przybliżony czas wykonania.</li>
-          <li>Gdy rzecz będzie gotowa, mama wystawi ją na Vinted dla Ciebie i wyśle Ci link.</li>
+          <li>Napisz, czego szukasz: przez formularz na stronie, e-mailem albo na Instagramie.</li>
+          <li>Odpowiem, czy da się to zrobić, i potwierdzę cenę oraz przybliżony czas wykonania.</li>
+          <li>Gdy rzecz będzie gotowa, wystawię ją na Vinted dla Ciebie i wyślę Ci link.</li>
           <li>Kupujesz ją na Vinted, tak jak każdą inną rzecz.</li>
         </LegalList>
         <p>Na etapie rozmowy nic nie płacisz. Płacisz dopiero przy zakupie na Vinted.</p>
@@ -99,9 +99,9 @@ export default function TermsPage() {
 
       <LegalSection id="zwroty" number="5." title="Zwroty i reklamacje">
         <p>
-          Zwroty i reklamacje rozpatrujemy według zasad Vinted i ochrony kupującego Vinted. Jeśli coś jest nie tak,
+          Zwroty i reklamacje rozpatruję według zasad Vinted i ochrony kupującego Vinted. Jeśli coś jest nie tak,
           zgłoś to najpierw w Vinted, w swoim zamówieniu, w terminie, który przewiduje Vinted. Możesz też napisać do
-          nas, chętnie pomożemy.
+          mnie, chętnie pomogę.
         </p>
         <p>
           <Fill>
@@ -117,14 +117,14 @@ export default function TermsPage() {
 
       <LegalSection id="prawa-autorskie" number="7." title="Zdjęcia i rysunki">
         <p>
-          Zdjęcia, rysunki i teksty na tej stronie zrobiła nasza rodzina. Prosimy, nie kopiuj ich bez pytania.
+          Zdjęcia, rysunki i teksty na tej stronie są moje i mojej rodziny. Proszę, nie kopiuj ich bez pytania.
         </p>
       </LegalSection>
 
       <LegalSection id="zmiany" number="8." title="Zmiany regulaminu">
         <p>
-          Możemy zmienić ten regulamin, na przykład gdy zmieni się sposób sprzedaży. Nowa wersja obowiązuje od dnia
-          opublikowania jej na tej stronie, z nową datą na górze. Zakupy zrobione wcześniej na Vinted rozliczamy według
+          Mogę zmienić ten regulamin, na przykład gdy zmieni się sposób sprzedaży. Nowa wersja obowiązuje od dnia
+          opublikowania jej na tej stronie, z nową datą na górze. Zakupy zrobione wcześniej na Vinted rozliczam według
           zasad z dnia zakupu.
         </p>
       </LegalSection>

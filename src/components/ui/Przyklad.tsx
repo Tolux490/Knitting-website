@@ -4,7 +4,7 @@
  */
 export function Przyklad({ className = "" }: { className?: string }) {
   return (
-    <span className={`example-badge ${className}`} title="Przykład. Prawdziwa wartość pojawi się, gdy mama ją potwierdzi.">
+    <span className={`example-badge ${className}`} title="Przykład. Prawdziwa wartość pojawi się po potwierdzeniu.">
       przykład
     </span>
   );

@@ -17,7 +17,7 @@ export type PlaceholderImageProps = {
   ratio: string;
   /** Shot-list number, e.g. "F1" */
   shot?: string;
-  /** Polish placeholder description, e.g. "ręce mamy przy drutach" */
+  /** Polish placeholder description, e.g. "ręce przy drutach" */
   label: string;
   tone?: "paper" | "mist" | "kraft";
   sizes?: string;

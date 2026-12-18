@@ -74,7 +74,7 @@ export function LoginForm({ next, notice }: { next: string; notice: string | nul
       </button>
 
       <p className="text-center text-[1.125rem] text-ink-soft">
-        Tylko dla mamy i syna.
+        Tylko dla właścicielki sklepu.
         <br />
         Klienci nie mają kont.
       </p>

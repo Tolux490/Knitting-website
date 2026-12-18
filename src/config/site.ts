@@ -32,7 +32,7 @@ export const siteConfig = {
   shopNameConfirmed: false,
   tagline: "Czapki i szaliki robione ręcznie w Polsce.",
   description:
-    "Czapki i szaliki robione ręcznie, oczko po oczku. Każda rzecz powstaje w całości w rękach mamy, przy jednym stole. Kupujesz bezpiecznie przez Vinted.",
+    "Czapki i szaliki robione ręcznie, oczko po oczku. Każdą rzecz robię sama, przy jednym stole. Kupujesz bezpiecznie przez Vinted.",
   /** Production URL, used for canonical links, sitemap and Open Graph. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "pl_PL",

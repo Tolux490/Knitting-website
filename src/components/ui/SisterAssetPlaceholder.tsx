@@ -33,7 +33,7 @@ export function SisterAssetPlaceholder({
       className={`relative flex items-center justify-center text-center ${className}`}
       style={{ width: "100%", maxWidth: width, aspectRatio: `${width} / ${height}` }}
       role={alt ? "img" : undefined}
-      aria-label={alt ? `Miejsce na rysunek siostry: ${label}` : undefined}
+      aria-label={alt ? `Miejsce na rysunek: ${label}` : undefined}
       aria-hidden={alt ? undefined : true}
     >
       {round ? (
@@ -50,7 +50,7 @@ export function SisterAssetPlaceholder({
       ) : (
         <DashedFrame inset={0} />
       )}
-      <span className="t-hand relative px-3 text-[0.95rem] leading-tight">rysunek siostry: {label}</span>
+      <span className="t-hand relative px-3 text-[0.95rem] leading-tight">miejsce na rysunek: {label}</span>
     </div>
   );
 }

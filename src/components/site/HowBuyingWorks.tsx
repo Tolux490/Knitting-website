@@ -18,8 +18,8 @@ const steps = [
     text: "Przejdziesz do ogłoszenia i zapłacisz bezpiecznie przez Vinted.",
   },
   {
-    title: "Mama pakuje i wysyła",
-    text: "Owija rzecz w szary papier i nadaje paczkę dostawą, którą wybierzesz w Vinted.",
+    title: "Pakuję i wysyłam",
+    text: "Owijam rzecz w szary papier i nadaję paczkę dostawą, którą wybierzesz w Vinted.",
   },
 ] as const;
 

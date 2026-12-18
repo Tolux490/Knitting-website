@@ -20,7 +20,7 @@ const out = process.argv[3] ?? "screenshots-local";
 mkdirSync(out, { recursive: true });
 
 const widths = [360, 390, 768, 1024, 1440];
-const anchors = ["dostepne", "jak-kupic", "na-zamowienie", "o-mamie", "pielegnacja", "pytania", "kontakt"];
+const anchors = ["dostepne", "jak-kupic", "na-zamowienie", "o-mnie", "pielegnacja", "pytania", "kontakt"];
 let failures = 0;
 const fail = (msg) => {
   failures++;

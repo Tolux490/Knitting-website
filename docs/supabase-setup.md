@@ -1,7 +1,7 @@
 # Supabase setup (database, logins, photos)
 
 This is a one-time setup, done by Antoni. It takes about 30 minutes. After it,
-mum can log in at `/admin` ("Panel mamy") and add products from her phone.
+mum can log in at `/admin` ("Mój panel") and add products from her phone.
 
 Until the two environment variables in step 9 are set, the site runs in **demo
 mode**: example products marked "przykład", and `/admin` only shows setup help.
@@ -126,7 +126,7 @@ Message body (HTML):
 ```html
 <h2>Ustaw nowe hasło</h2>
 <p>Dzień dobry,</p>
-<p>ktoś (mamy nadzieję, że Ty) poprosił o zmianę hasła do panelu sklepu.</p>
+<p>ktoś (mam nadzieję, że Ty) poprosił o zmianę hasła do panelu sklepu.</p>
 <p>
   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/admin/nowe-haslo">
     Kliknij tutaj, aby ustawić nowe hasło

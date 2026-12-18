@@ -6,7 +6,7 @@ import { SetupNotice } from "@/components/admin/SetupNotice";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const metadata: Metadata = {
-  title: "Panel mamy",
+  title: "Mój panel",
   // The admin never appears in search engines.
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };

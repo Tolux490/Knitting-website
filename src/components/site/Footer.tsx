@@ -60,7 +60,7 @@ export async function Footer() {
               <span data-thread-end="" className="absolute top-1/2 left-[46%] size-0" />
             </span>
             <p className="t-hand max-w-[16ch] pb-2 text-[0.9375rem] leading-snug opacity-80 lg:text-base">
-              rysunek siostry: kłębek, w którym kończy się nitka
+              miejsce na rysunek: kłębek, w którym kończy się nitka
             </p>
           </div>
           <p className="mt-8 font-serif text-[1.625rem] leading-tight font-semibold text-ink lg:text-[1.875rem]">

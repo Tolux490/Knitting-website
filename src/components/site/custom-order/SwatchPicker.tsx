@@ -78,8 +78,8 @@ export function SwatchPicker({
                 initial={false}
                 animate={
                   selected
-                    ? { scaleX: [1, 1.16, 0.94, 1.02, 1], scaleY: [1, 0.84, 1.07, 0.99, 1], rotate: -18 }
-                    : { scaleX: 1, scaleY: 1, rotate: 0 }
+                    ? { scaleX: [1, 1.16, 0.94, 1.02, 1], scaleY: [1, 0.84, 1.07, 0.99, 1] }
+                    : { scaleX: 1, scaleY: 1 }
                 }
                 whileHover={reduce ? undefined : { y: -2 }}
                 transition={
@@ -88,13 +88,20 @@ export function SwatchPicker({
                     : {
                         scaleX: { duration: 0.55, ease: "easeOut" },
                         scaleY: { duration: 0.55, ease: "easeOut" },
-                        rotate: { type: "spring", stiffness: 260, damping: 11 },
                         y: { type: "spring", stiffness: 400, damping: 20 },
                       }
                 }
                 style={{ originY: 1 }}
               >
-                <YarnBallArt color={s.hex} size={44} />
+                {/* the roll turns around the ball's centre, so it stays inside the ring */}
+                <motion.span
+                  className="block"
+                  initial={false}
+                  animate={{ rotate: selected ? -18 : 0 }}
+                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 11 }}
+                >
+                  <YarnBallArt color={s.hex} size={44} />
+                </motion.span>
               </motion.span>
               {selected ? <HandRing instant={!!reduce} /> : null}
             </span>

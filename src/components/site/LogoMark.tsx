@@ -35,8 +35,6 @@ export function LogoMark({ size = 52, className = "" }: { size?: number; classNa
           </svg>
           <span className="font-hand relative text-center text-[0.6875rem] leading-[1.05] text-bark">
             logo
-            <br />
-            siostry
           </span>
         </span>
       )}

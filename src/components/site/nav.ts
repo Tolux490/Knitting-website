@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 export const navLinks = [
   { href: "/#dostepne", label: "Dostępne" },
   { href: "/#na-zamowienie", label: "Na zamówienie" },
-  { href: "/#o-mamie", label: "O mamie" },
+  { href: "/#o-mnie", label: "O mnie" },
   { href: "/#pielegnacja", label: "Pielęgnacja" },
   { href: "/#kontakt", label: "Kontakt" },
 ] as const;

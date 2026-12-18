@@ -18,7 +18,7 @@ export async function ProductSection() {
       {isDemo ? (
         <p className="t-small mt-4 flex max-w-[var(--text-max)] flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
           <Przyklad />
-          <span>Przykładowe rzeczy. Prawdziwe pojawią się, gdy mama doda je w panelu.</span>
+          <span>Przykładowe rzeczy. Prawdziwe pojawią się, gdy dodam je w panelu.</span>
         </p>
       ) : null}
 
@@ -27,7 +27,7 @@ export async function ProductSection() {
           <p className="t-hand">Coś się zaplątało.</p>
           <p className="mt-1 text-ink-soft">
             Nie udało się teraz wczytać rzeczy. Spróbuj odświeżyć stronę za chwilę.
-            {vintedUrl ? " Wszystko, co mama ma gotowe, jest też na Vinted." : null}
+            {vintedUrl ? " Wszystko, co mam gotowe, jest też na Vinted." : null}
           </p>
         </div>
       ) : (

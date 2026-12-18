@@ -20,10 +20,10 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 /*
  * HOMEPAGE. Section order follows the blueprint:
  * Header · Hero · Trust strip · Dostępne od ręki · Jak kupić · Na zamówienie ·
- * Poznaj mamę · Włóczka i pielęgnacja · Opinie (hidden until 3 real) · Pytania · Kontakt/stopka
+ * O mnie · Włóczka i pielęgnacja · Opinie (hidden until 3 real) · Pytania · Kontakt/stopka
  *
  * Anchor ids (used by nav + buttons):
- *   #dostepne  #jak-kupic  #na-zamowienie  #o-mamie  #pielegnacja  #opinie  #pytania  #kontakt
+ *   #dostepne  #jak-kupic  #na-zamowienie  #o-mnie  #pielegnacja  #opinie  #pytania  #kontakt
  *
  * Cross-component DOM contracts (no shared state library needed):
  *   [data-thread-start]  hero hat's loose end, where the page thread begins

@@ -14,7 +14,7 @@ export function AdminTopBar() {
           <YarnBallArt size={32} className="shrink-0" />
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-[1.125rem] font-semibold text-ink">{siteConfig.shopName}</span>
-            <span className="t-hand text-[1.125rem]!">Panel mamy</span>
+            <span className="t-hand text-[1.125rem]!">Mój panel</span>
           </span>
         </Link>
         {isSupabaseConfigured() ? (
